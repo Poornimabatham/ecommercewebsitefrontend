@@ -1,11 +1,12 @@
 import React from 'react'
-
+import { useAuth } from '../context/AuthContext';
 const Navbar = () => {
+  const {user} = useAuth();
   return (
     <>
       <nav className="navbar navbar-expand-lg navbar-light bg-light">
         <div className="container-fluid">
-          <a className="navbar-brand" href="#">Navbar</a>
+          <a className="navbar-brand" href="#">{user.name}</a>
 
           <button 
             className="navbar-toggler" 
@@ -23,7 +24,7 @@ const Navbar = () => {
             <ul className="navbar-nav me-auto mb-2 mb-lg-0">
 
               <li className="nav-item">
-                <a className="nav-link active" href="#">Home</a>
+                {/* <a className="nav-link active" href="#">{user.name}</a> */}
               </li>
 
               <li className="nav-item">
