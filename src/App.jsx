@@ -5,7 +5,7 @@ import Sidebar from './components/Sidebar';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
-
+import ProductPage from './components/ProductPage';
 function App() {
   return (
     <AuthProvider>
@@ -31,6 +31,8 @@ function AppContent() {
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/dashboard" element={<Dashboard />} />
+                    <Route path="/products/:categoryId" element={<ProductPage />} />
+
           </Routes>
         </div>
       </div>
