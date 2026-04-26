@@ -7,7 +7,7 @@ const Sidebar = () => {
   const [categoryName, setCategoryName] = useState(""); // ✅ string for input
   const [showForm, setShowForm] = useState(false);
   const [error, setError] = useState("");
-const navigate = useNavigate();
+  const navigate = useNavigate();
   // ✅ Fetch categories
   const fetchCategories = async () => {
     try {
@@ -41,17 +41,17 @@ const navigate = useNavigate();
 
   return (
     <div
-      className="d-flex flex-column p-3 bg-light"
-      style={{ width: "250px", minHeight: "100vh" }}
+      className="d-flex flex-column p-3 "
+     
+  style={{ boxShadow: "0 4px 10px rgba(0,0,0,0.1)",width: "250px", minHeight: "100vh" }}
     >
       {/* Header */}
       <div className="d-flex justify-content-between align-items-center">
-        <h5>Categories</h5>
         <button
           className="btn btn-primary btn-sm"
           onClick={() => setShowForm(true)}
         >
-          + Add
+          + Add Categories
         </button>
       </div>
 
@@ -59,14 +59,20 @@ const navigate = useNavigate();
       <ul className="nav flex-column mt-3">
         {Array.isArray(categories) && categories.length > 0 ? (
           categories.map((item) => (
-            <li className="nav-item" key={item._id}>
-              <span className="nav-link">{item.name}</span>
-               <span 
-  style={{ cursor: "pointer" }} 
-  onClick={() => navigate(`/products/${item._id}`)}
->
-  ➜
-</span>
+            <li
+              className="nav-item"
+              key={item._id}
+              style={{ display: "flex", alignItems: "center" }}
+            >
+              <span className="nav-link" style={{ color: "black" }}>
+                {item.name}
+              </span>
+              <span
+                style={{ cursor: "pointer" }}
+                onClick={() => navigate(`/products/${item._id}`)}
+              >
+                ➜
+              </span>
             </li>
           ))
         ) : (
